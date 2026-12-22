@@ -1,0 +1,47 @@
+name: ML CI Pipeline  #yml yeaint markup language give github instruction
+
+on:
+
+  push:
+
+    branches:
+
+      - main
+
+  pull_request:
+
+    branches:
+
+      - main
+
+jobs:
+
+  ml-pipeline:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+
+        uses: actions/setup-python@v5
+
+        with:
+
+          python-version: "3.12"
+
+      - name: Install Dependencies
+
+        run: pip install -r requirements.txt
+
+      - name: Run Tests
+
+        run: pytest -v
+
+      - name: Train Model
+
+        run: python train.py
